@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import { homepageFaqs } from "@/content/homepageFaqs";
+import { homepageFaqs, homepageHelpLinks } from "@/content/homepageFaqs";
 
 const FAQSection = () => {
   return (
@@ -26,6 +26,11 @@ const FAQSection = () => {
           ))}
         </div>
 
+        <nav aria-label="Product documentation" className="mt-6 flex flex-wrap gap-4 text-sm">
+          {homepageHelpLinks.map(({ href, label }) => (
+            <a key={href} href={href} className="text-primary underline underline-offset-4">{label}</a>
+          ))}
+        </nav>
       </div>
     </section>
   );

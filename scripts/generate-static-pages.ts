@@ -21,7 +21,7 @@ const OUTPUT_DIR = path.resolve("public");
 const SOCIAL_IMAGE_PATH = "/social-preview.png";
 const SOCIAL_IMAGE_URL = `${SITE_URL}${SOCIAL_IMAGE_PATH}`;
 const UPDATED_AT = "2026-09-08";
-const HOMEPAGE_UPDATED_AT = "2026-11-28";
+const HOMEPAGE_UPDATED_AT = "2026-12-04";
 
 interface SupportPage {
   route: string;
@@ -1058,12 +1058,14 @@ function writeLlmsTxt(): void {
 - Canonical website: ${SITE_URL}/
 - Product category: Local Windows file organizer and Downloads folder organizer
 - Supported platforms: ${product.platforms.supported.join(", ")}
-- Current lifetime price: USD ${product.price.amount.toFixed(2)}
+- Current one-time price: USD ${product.price.amount.toFixed(2)}
 - Official purchase page: ${product.checkoutUrl}
 - Publisher: Computora AI (https://computoraai.com/)
 - Official GitHub organization: https://github.com/cleanora-ai
 - Support: ${site.supportEmail}
 - Privacy model: File scanning and classification run locally without cloud file uploads.
+- Connectivity: Purchase, download, license activation and periodic license validation need internet access; file analysis remains local.
+- Analysis scope: Filenames, extensions, dates and metadata; document contents are not read.
 - Safety model: Users preview exact destinations before applying moves; Cleanora does not silently overwrite or automatically delete files.
 
 ## Core pages

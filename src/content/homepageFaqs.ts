@@ -23,7 +23,11 @@ export const homepageFaqs = [
   },
   {
     q: "What kinds of files can it organize?",
-    a: "Cleanora is positioned for messy folders containing PDFs, documents, spreadsheets, presentations, screenshots, images, archives, installers, invoices, work files, and research files.",
+    a: `Cleanora can plan moves for formats including ${Object.values(product.supportedFileTypes).flat().join(", ")}. Classification uses filenames, extensions, dates and metadata; recognizing a PDF or ZIP does not mean its contents are read. Review the proposed destinations and conflicts before applying moves.`,
+  },
+  {
+    q: "Does Cleanora read PDF contents or use document-content AI?",
+    a: "No. Cleanora organizes files from names, extensions, dates and metadata. It does not read the contents of PDFs or other documents. Foldora is the Computora product for supported file-content analysis and renaming suggestions.",
   },
   {
     q: "How is Cleanora different from Windows sorting or disk cleanup?",
@@ -35,7 +39,7 @@ export const homepageFaqs = [
   },
   {
     q: "How do I install it?",
-    a: "Open Download for Windows on this page, complete checkout, and use the Cleanora installer supplied through the official purchase flow. Start with a copied or noncritical folder and review the proposed result before applying changes.",
+    a: "Use the official purchase links on this page and follow the download and license instructions for your order. Start with a copied or noncritical folder and review the proposed destinations before applying moves. Ask support if download or activation instructions are missing.",
   },
   {
     q: "What happens if it does not work on my device?",
@@ -43,3 +47,9 @@ export const homepageFaqs = [
   },
 ];
 
+
+export const homepageHelpLinks = [
+  { href: "/docs/supported-file-types/", label: "Supported formats and analysis limits" },
+  { href: "/docs/how-it-works/", label: "Review workflow" },
+  { href: "/docs/privacy/", label: "Local processing and licensing" },
+];

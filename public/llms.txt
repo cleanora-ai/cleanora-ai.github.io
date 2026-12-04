@@ -7,12 +7,14 @@
 - Canonical website: https://cleanoraai.com/
 - Product category: Local Windows file organizer and Downloads folder organizer
 - Supported platforms: Windows 10, Windows 11
-- Current lifetime price: USD 9.99
+- Current one-time price: USD 9.99
 - Official purchase page: https://computora.gumroad.com/l/cleanora
 - Publisher: Computora AI (https://computoraai.com/)
 - Official GitHub organization: https://github.com/cleanora-ai
 - Support: support@computoraai.com
 - Privacy model: File scanning and classification run locally without cloud file uploads.
+- Connectivity: Purchase, download, license activation and periodic license validation need internet access; file analysis remains local.
+- Analysis scope: Filenames, extensions, dates and metadata; document contents are not read.
 - Safety model: Users preview exact destinations before applying moves; Cleanora does not silently overwrite or automatically delete files.
 
 ## Core pages

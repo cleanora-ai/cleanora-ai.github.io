@@ -1,3 +1,4 @@
+import { homepageHelpLinks } from "../src/content/homepageFaqs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -72,6 +73,9 @@ export function syncHomepageFaqs(faqs: Faq[], homepageSchema?: object): void {
         <section id="faq" aria-labelledby="homepage-faq-title">
           <h2 id="homepage-faq-title">Frequently asked questions</h2>
 ${faqs.map(({ q, a }) => `          <h3>${escapeHtml(q)}</h3>\n          <p>${escapeHtml(a)}</p>`).join("\n")}
+          <nav aria-label="Product documentation">
+${homepageHelpLinks.map(({ href, label }) => `            <a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join("\n")}
+          </nav>
         </section>
         <!-- homepage-faqs:end -->`;
   const sectionPattern = /<!-- homepage-faqs:start -->[\s\S]*?<!-- homepage-faqs:end -->/;
