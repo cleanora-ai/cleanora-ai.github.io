@@ -59,7 +59,7 @@ const HeroSection = () => {
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary px-8 py-4 text-lg font-semibold text-primary-foreground transition-all hover:opacity-90 glow-shadow"
               >
                 <ArrowRight className="h-4 w-4" />
-                See Windows pricing
+                Download for Windows
               </a>
 
               <a
