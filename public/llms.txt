@@ -1,6 +1,6 @@
 # Cleanora AI
 
-> Cleanora is a Windows-only desktop app that classifies filenames and metadata locally. Users can review exact destinations before applying moves. Verified supported systems: Windows 10, Windows 11.
+> Cleanora is a Downloads folder organizer and automatic folder organizer for Windows. It sorts files from the folder you choose into suggested categories, then lets you preview and approve the moves. File names, types and dates are analyzed locally; document contents are not read.
 
 ## Official product facts
 

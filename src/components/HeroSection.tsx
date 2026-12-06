@@ -33,7 +33,7 @@ const HeroSection = () => {
         >
           <div className="mx-auto inline-flex items-center gap-2 rounded-md border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-sm font-medium text-emerald-200">
             <span className="h-2 w-2 rounded-full bg-emerald-300" />
-            Windows-only local file planning
+            Downloads folder organizer for Windows
           </div>
 
           <h1 className="mx-auto max-w-4xl text-5xl font-extrabold leading-[1.1] tracking-tight text-foreground md:text-7xl">
@@ -43,7 +43,7 @@ const HeroSection = () => {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
-            Cleanora AI scans local folders on Windows, shows exact destinations and conflicts, then applies only the changes you approve.
+            Cleanora AI sorts files from Downloads and other Windows folders into categories that are easy to browse. See where each file will go, then choose what to organize.
           </p>
 
           <div className="mt-10 flex flex-col items-center gap-4">
@@ -73,7 +73,7 @@ const HeroSection = () => {
 
             <div className="mt-4 text-sm text-white/70">Windows 10/11 only</div>
             <div className="mt-3 text-sm text-white/60">
-              Review first, apply approved changes, and keep a local audit trail.
+              Choose a folder, check the suggested changes and organize when you are ready.
             </div>
           </div>
 

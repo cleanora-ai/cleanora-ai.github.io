@@ -6,9 +6,9 @@ export interface FaqItem {
 }
 
 export const homepageMetadata = {
-  title: "Cleanora AI | Preview-First Windows Folder Cleanup",
+  title: "Downloads Folder Organizer for Windows | Cleanora AI",
   description:
-    "Cleanora cleans up Windows folders using filenames and metadata. Review exact destinations and conflicts before moves, with a local audit trail and undo.",
+    "Organize Downloads automatically with Cleanora AI for Windows. Sort files into clear folders, preview changes and choose what moves. One-time purchase.",
 };
 
 export function organizationSchema() {
@@ -64,8 +64,7 @@ export function softwareApplicationSchema() {
     url: `${site.url}/`,
     applicationCategory: "UtilitiesApplication",
     operatingSystem: product.platforms.supported.join(", "),
-    description:
-      "Cleanora helps Windows users scan cluttered folders locally, review exact destinations, and apply approved file moves with a local audit trail.",
+    description: homepageMetadata.description,
     featureList: product.claims,
     offers: {
       "@type": "Offer",

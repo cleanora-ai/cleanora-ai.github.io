@@ -2,6 +2,10 @@ import { product, site } from "@/config/product";
 
 export const homepageFaqs = [
   {
+    q: "Can Cleanora organize my Downloads folder automatically?",
+    a: "Yes. Choose Downloads or another Windows folder. Cleanora suggests folders automatically from file names, types and dates. Check the preview, then approve the files you want to move.",
+  },
+  {
     q: "Does Cleanora upload my files?",
     a: "No. Cleanora's organization workflow analyzes supported files locally on your computer instead of uploading them to a cloud organizer.",
   },
@@ -11,7 +15,7 @@ export const homepageFaqs = [
   },
   {
     q: "Can I undo changes?",
-    a: "Yes. Cleanora keeps authenticated local audits and supports conflict-safe undo for a successful move after confirmation. Keep a current backup before bulk changes.",
+    a: "Yes. Cleanora records completed moves locally and can undo a successful move after you confirm. It checks for conflicts before restoring files. Keep a backup before organizing a large folder.",
   },
   {
     q: "Does it require a subscription?",

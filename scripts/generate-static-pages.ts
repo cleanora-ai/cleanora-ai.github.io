@@ -602,7 +602,7 @@ ${analyticsHead()}
         <a href="/clean-downloads-folder/">Product</a>
         <a href="/category/productivity/">Guides</a>
         <a href="/alternatives/">Comparisons</a>
-        <a href="/docs/privacy/">Privacy details</a><a href="/legal/licensing/">Licensing policy</a> &middot; <a href="/legal/refunds/">Refund Policy</a>
+        <a href="/docs/privacy/">Privacy details</a>
       </div>
       <a class="nav-cta" href="${downloadHref}">${downloadLabel}</a>
     </nav>
@@ -699,7 +699,7 @@ ${renderEvidence(page)}
       <a class="button" href="${downloadHref}">${downloadLabel}</a>
     </section>`}
   </main>
-  <footer><div class="container"><div class="brand"><img src="/icon-192.png" alt="" width="32" height="32">Cleanora AI</div><div class="footer-links"><a href="/category/downloads/">Downloads guides</a><a href="/category/windows/">Windows guides</a><a href="/category/privacy/">Privacy guides</a><a href="/docs/supported-file-types/">Supported file types</a><a href="https://computoraai.com/">Computora AI</a><a href="https://foldoraai.com/">Foldora AI</a><a href="https://galoriaai.com/">Galoria AI</a></div><p class="copyright">Copyright ${new Date().getFullYear()} Cleanora AI</p></div><button type="button" data-cleanora-privacy-open style="display:block;margin:12px auto 0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline">Privacy settings</button></footer>
+  <footer><div class="container"><div class="brand"><img src="/icon-192.png" alt="" width="32" height="32">Cleanora AI</div><div class="footer-links"><a href="/category/downloads/">Downloads guides</a><a href="/category/windows/">Windows guides</a><a href="/category/privacy/">Privacy guides</a><a href="/docs/supported-file-types/">Supported file types</a><a href="https://computoraai.com/">Computora AI</a><a href="https://foldoraai.com/">Foldora AI</a><a href="https://galoriaai.com/">Galoria AI</a></div><p class="copyright">Copyright ${new Date().getFullYear()} Cleanora AI</p></div><button type="button" data-cleanora-privacy-open style="display:block;margin:12px auto 0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline">Privacy settings</button><nav aria-label="Product policies"><a href="/legal/licensing/">Licensing</a> &middot; <a href="/legal/refunds/">Refund Policy</a></nav></footer>
 </body>
 </html>`;
 }
@@ -802,7 +802,7 @@ ${analyticsHead()}
   <style>${pageStyles()}</style>
 </head>
 <body>
-  <header><nav class="container"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="32" height="32">Cleanora AI</a><div class="links"><a href="/clean-downloads-folder/">Product</a><a href="/docs/privacy/">Privacy details</a><a href="/legal/licensing/">Licensing policy</a> &middot; <a href="/legal/refunds/">Refund Policy</a></div><a class="nav-cta" href="/#download">Get Cleanora</a></nav></header>
+  <header><nav class="container"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="32" height="32">Cleanora AI</a><div class="links"><a href="/clean-downloads-folder/">Product</a><a href="/docs/privacy/">Privacy details</a></div><a class="nav-cta" href="/#download">Get Cleanora</a></nav></header>
   <div class="container breadcrumbs"><a href="/">Home</a> / <span>${escapeHtml(page.title)}</span></div>
   <section class="hero"><div class="container"><div class="eyebrow">${escapeHtml(page.kind)}</div><h1>${escapeHtml(page.title)}</h1><p class="lede">${escapeHtml(page.description)}</p></div></section>
   <main class="container">
@@ -955,7 +955,7 @@ ${analyticsHead()}
   </style>
 </head>
 <body>
-  <header><nav class="container" aria-label="Primary navigation"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="32" height="32">Cleanora AI</a><div class="links"><a href="/clean-downloads-folder/">Product</a><a href="/category/productivity/">Guides</a><a href="/tools/" aria-current="page">Free Tool</a><a href="/docs/privacy/">Privacy details</a><a href="/legal/licensing/">Licensing policy</a> &middot; <a href="/legal/refunds/">Refund Policy</a></div><a class="nav-cta" href="/#download">Download for Windows</a></nav></header>
+  <header><nav class="container" aria-label="Primary navigation"><a class="brand" href="/"><img src="/icon-192.png" alt="" width="32" height="32">Cleanora AI</a><div class="links"><a href="/clean-downloads-folder/">Product</a><a href="/category/productivity/">Guides</a><a href="/tools/" aria-current="page">Free Tool</a><a href="/docs/privacy/">Privacy details</a></div><a class="nav-cta" href="/#download">Download for Windows</a></nav></header>
   <div class="container breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Free tool</span></div>
   <section class="hero"><div class="container"><div class="eyebrow">Free Windows folder resource</div><h1>Plan a safer Downloads cleanup</h1><p class="lede">Use this checklist to decide what to keep, archive, or review before moving a mixed batch of files. Progress stays in this browser.</p></div></section>
   <main class="container">
@@ -1051,7 +1051,7 @@ function writeLlmsTxt(): void {
 
   const content = `# Cleanora AI
 
-> Cleanora is a ${product.platforms.positioning} that classifies filenames and metadata locally. Users can review exact destinations before applying moves. Verified supported systems: ${product.platforms.supported.join(", ")}.
+> Cleanora is a Downloads folder organizer and automatic folder organizer for Windows. It sorts files from the folder you choose into suggested categories, then lets you preview and approve the moves. File names, types and dates are analyzed locally; document contents are not read.
 
 ## Official product facts
 
