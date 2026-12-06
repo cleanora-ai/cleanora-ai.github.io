@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Eye, ShieldCheck, WifiOff } from "lucide-react";
+import { CheckCircle2, Eye, ShieldCheck, WifiOff } from "lucide-react";
 
 import InteractiveDemo from "./InteractiveDemo";
 import { trackEvent } from "@/lib/analytics";
@@ -58,7 +58,9 @@ const HeroSection = () => {
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-primary px-8 py-4 text-lg font-semibold text-primary-foreground transition-all hover:opacity-90 glow-shadow"
               >
-                <ArrowRight className="h-4 w-4" />
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3l9-1v10H2V3zm11-1l9-1v11h-9V2zM2 13h9v10l-9-1V13zm11 0h9v11l-9-1V13z" />
+                </svg>
                 Download for Windows
               </a>
 
