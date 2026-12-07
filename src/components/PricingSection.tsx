@@ -65,7 +65,7 @@ const PricingSection = () => {
               Lifetime license. No subscription.
             </p>
             <p className="mt-4 text-sm text-muted-foreground">
-              Your license key will be delivered by email after manual payment verification. Delivery is not instant; processing time varies.
+              Your license key will be delivered instantly by email after successful payment.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
