@@ -69,7 +69,7 @@ export function trackPageView(path: string, title = document.title): void {
   try {
     window.gtag?.("event", "page_view", {
       page_title: title,
-      page_location: window.location.href,
+      page_location: (() => { const url = new URL(window.location.href); url.searchParams.delete("_ptxn"); return url.toString(); })(),
       page_path: path,
     });
   } catch {

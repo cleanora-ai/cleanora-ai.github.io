@@ -1,3 +1,4 @@
+import { initializePaddleTransactionLink } from "./lib/paddleCheckout";
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 
@@ -20,3 +21,5 @@ createRoot(root).render(
   </HelmetProvider>
 );
 
+
+initializePaddleTransactionLink();

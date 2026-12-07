@@ -1,7 +1,10 @@
+import { PaymentMethods } from "@/components/PaymentMethods";
 import { Check, CreditCard, ShieldCheck } from "lucide-react";
 
 import { product, site } from "@/config/product";
 import { trackEvent } from "@/lib/analytics";
+import { paddlePrimaryVisible } from "@/lib/paddleCheckout";
+import { PaddleCheckoutButton } from "@/components/PaddleCheckoutButton";
 
 const included = [
   "Windows-only desktop app",
@@ -59,22 +62,26 @@ const PricingSection = () => {
               </del>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
-              Lifetime access at the launch price. One payment, no subscription.
+              Lifetime license. No subscription.
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Your license key will be delivered by email after manual payment verification. Delivery is not instant; processing time varies.
             </p>
 
             <div className="mt-8 flex flex-col gap-3">
-              <a
+              <PaddleCheckoutButton />
+              {paddlePrimaryVisible && <PaymentMethods />}
+              {!paddlePrimaryVisible && <a
               href={product.checkoutUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("platform_download_cta_clicked", { platform: "windows", location: "download" })}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+                className={paddlePrimaryVisible ? "text-center text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground" : "inline-flex h-12 w-full min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-primary px-6 py-3 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"}
               >
-              <CreditCard className="h-5 w-5" />
-              Buy with card
-              </a>
-
-            <a
+              {!paddlePrimaryVisible && <CreditCard className="h-5 w-5" />}
+              {paddlePrimaryVisible ? "Prefer Gumroad? Buy here" : "Buy with card"}
+              </a>}
+              <a
               href={product.paypalUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -82,10 +89,21 @@ const PricingSection = () => {
                 trackEvent("buy_button_clicked", { provider: "paypal", location: "pricing" });
                 trackEvent("checkout_link_clicked", { provider: "paypal", location: "pricing" });
               }}
-                className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#FFC439] px-6 py-3 text-base font-semibold text-black transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+                className="inline-flex h-12 w-full min-h-12 items-center justify-center rounded-lg bg-[#FFC439] px-6 py-3 text-base font-semibold text-black transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
               >
               Pay with PayPal
               </a>
+              {paddlePrimaryVisible && <a
+              href={product.checkoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent("platform_download_cta_clicked", { platform: "windows", location: "download" })}
+                className="inline-flex h-12 min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-border bg-transparent px-6 py-3 text-base font-semibold text-foreground transition-colors hover:border-primary/50 hover:bg-secondary/40 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+              >
+                <span aria-hidden="true" className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#ff90e8] p-1"><img src="/gumroad-mark.svg" alt="" width="16" height="16" /></span>
+                Buy via Gumroad
+              </a>}
+              {paddlePrimaryVisible && <p className="text-center text-xs text-muted-foreground">Secure checkout powered by Paddle. Your license key will be delivered by email.</p>}
             </div>
 
             <div className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
