@@ -40,6 +40,8 @@ const Footer = () => {
               Privacy
             </a>
             <a href="/legal/licensing/" className="transition-colors hover:text-foreground">Licensing</a>
+            <a href="/legal/terms/" className="transition-colors hover:text-foreground">Terms of Service</a>
+            <a href="/legal/privacy/" className="transition-colors hover:text-foreground">Privacy Policy</a>
             <a href="/legal/refunds/" className="transition-colors hover:text-foreground">Refund Policy</a>
             <button type="button" data-cleanora-privacy-open className="transition-colors hover:text-foreground">Privacy settings</button>
             <a href="/docs/troubleshooting/" className="transition-colors hover:text-foreground">
