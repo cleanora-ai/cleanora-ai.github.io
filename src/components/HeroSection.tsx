@@ -1,3 +1,4 @@
+import { PaddleCheckoutButton } from "@/components/PaddleCheckoutButton";
 import { motion } from "framer-motion";
 import { CheckCircle2, Eye, ShieldCheck, WifiOff } from "lucide-react";
 
@@ -64,13 +65,7 @@ const HeroSection = () => {
                 Download for Windows
               </a>
 
-              <a
-                href="#demo"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-gradient-to-r from-[#111] to-[#222] px-8 py-4 text-lg font-semibold text-white transition-all hover:border-white/20 hover:bg-[#1a1a1a]"
-              >
-                <Eye className="h-4 w-4" />
-                See workflow
-              </a>
+              <PaddleCheckoutButton location="hero" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-gradient-to-r from-[#111] to-[#222] px-8 py-4 text-lg font-semibold text-white transition-all hover:border-white/20 hover:bg-[#1a1a1a] purchase-direct" />
             </div>
 
             <div className="mt-4 text-sm text-white/70">Windows 10/11 only</div>

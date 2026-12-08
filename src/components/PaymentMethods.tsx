@@ -1,8 +1,8 @@
 export function PaymentMethods() {
-  return <div className="space-y-2 text-center">
-    <ul aria-label="Payment methods available through Paddle on eligible devices" className="flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
-      {["VISA", "Mastercard", "PayPal", "Apple Pay"].map(method => <li key={method} className="rounded border border-border px-2 py-1">{method}</li>)}
+  return <div className="purchase-methods">
+    <ul aria-label="Supported payment methods on eligible devices">
+      {[["visa", "Visa"], ["mastercard", "Mastercard"], ["paypal", "PayPal"], ["apple-pay", "Apple Pay"]].map(([file, name]) => <li key={file}><img src={`/payment-methods/${file}.svg`} alt={name} width="36" height="24" /></li>)}
     </ul>
-    <p className="text-xs text-muted-foreground">Payment methods vary by location and device.</p>
+    <p>Availability depends on your device and location.</p>
   </div>;
 }
