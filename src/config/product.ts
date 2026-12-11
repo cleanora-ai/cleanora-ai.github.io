@@ -13,7 +13,7 @@ export const product = {
     amount: 9.99,
     display: "$9.99",
     referenceDisplay: "$39",
-    label: "Launch price",
+    label: "Early-adopter price",
   },
   checkoutUrl: "https://computora.gumroad.com/l/cleanora",
   paypalUrl: "https://www.paypal.com/ncp/payment/7JK6E8N5L87N4",

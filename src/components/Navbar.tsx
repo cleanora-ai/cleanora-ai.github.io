@@ -3,6 +3,7 @@ import { Menu, Wrench } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { trackEvent } from "@/lib/analytics";
+import { product } from "@/config/product";
 
 const Navbar = () => {
   const { theme, setTheme } = useTheme();
@@ -42,7 +43,9 @@ const Navbar = () => {
           <Menu className="h-5 w-5" />
         </a>
         <a
-          href="/#download"
+          href={product.checkoutUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           onClick={() => {
             trackEvent("platform_download_cta_clicked", { platform: "windows", location: "header" });
           }}

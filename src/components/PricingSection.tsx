@@ -51,15 +51,14 @@ const PricingSection = () => {
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="purchase-panel rounded-xl border border-primary/30 bg-card p-8">
             <div className="text-sm font-semibold uppercase tracking-wide text-primary">
-              {product.price.label}
+              <span aria-hidden="true">🔥</span> {product.price.label}
             </div>
-            <div className="mt-4 flex items-end gap-2">
+            <div className="mt-4 text-xs text-muted-foreground">Planned regular price</div>
+            <div className="mt-1 flex flex-wrap items-end gap-2">
+              <span className="pb-1 text-4xl font-semibold text-muted-foreground line-through">{product.price.referenceDisplay}</span>
               <span className="text-5xl font-extrabold text-foreground">
                 {product.price.display}
               </span>
-              <del className="pb-2 text-2xl font-bold text-muted-foreground">
-                {product.price.referenceDisplay}
-              </del>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
               Lifetime license. No subscription.

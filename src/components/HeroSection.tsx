@@ -1,9 +1,9 @@
-import { PaddleCheckoutButton } from "@/components/PaddleCheckoutButton";
 import { motion } from "framer-motion";
 import { CheckCircle2, Eye, ShieldCheck, WifiOff } from "lucide-react";
 
 import InteractiveDemo from "./InteractiveDemo";
 import { trackEvent } from "@/lib/analytics";
+import { product } from "@/config/product";
 
 const trustItems = [
   { icon: WifiOff, label: "Runs locally" },
@@ -50,7 +50,9 @@ const HeroSection = () => {
           <div className="mt-10 flex flex-col items-center gap-4">
             <div className="flex flex-col gap-4 sm:flex-row">
               <a
-                href="#download"
+                href={product.checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => {
                   trackEvent("platform_download_cta_clicked", {
                     platform: "windows",
@@ -65,7 +67,10 @@ const HeroSection = () => {
                 Download for Windows
               </a>
 
-              <PaddleCheckoutButton location="hero" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-gradient-to-r from-[#111] to-[#222] px-8 py-4 text-lg font-semibold text-white transition-all hover:border-white/20 hover:bg-[#1a1a1a] purchase-direct" />
+              <a href="#demo" className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-8 py-4 text-lg font-semibold text-foreground transition-colors hover:bg-secondary">
+                <Eye className="h-5 w-5" aria-hidden="true" />
+                See workflow
+              </a>
             </div>
 
             <div className="mt-4 text-sm text-muted-foreground">Windows 10/11 only</div>
@@ -88,7 +93,7 @@ const HeroSection = () => {
         </motion.div>
 
         <motion.div
-          id="demo"
+          id="interactive-demo"
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}

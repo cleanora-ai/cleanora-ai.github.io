@@ -22,7 +22,7 @@ const workflow = [
 
 const DemoSection = () => {
   return (
-    <section id="demo" className="section-padding">
+    <section id="demo" className="section-padding scroll-mt-20">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold text-foreground md:text-5xl">
