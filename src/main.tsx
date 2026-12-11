@@ -2,6 +2,7 @@ import { trackEvent } from "./lib/analytics";
 import { initializePaddleTransactionLink, installStaticPurchaseButtons } from "./lib/paddleCheckout";
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
+import { ThemeProvider } from "next-themes";
 
 import App from "./App.tsx";
 import "./index.css";
@@ -18,7 +19,9 @@ const initialPage = { pathname: window.location.pathname, html: root.innerHTML }
 
 createRoot(root).render(
   <HelmetProvider>
-    <App initialPage={initialPage} />
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="cleanora-theme">
+      <App initialPage={initialPage} />
+    </ThemeProvider>
   </HelmetProvider>
 );
 

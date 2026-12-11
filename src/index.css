@@ -5,6 +5,7 @@
 
 @layer base {
   :root {
+    color-scheme: dark;
     --background: 155 22% 5%;
     --foreground: 42 24% 94%;
 
@@ -49,6 +50,30 @@
     --sidebar-border: 153 12% 20%;
     --sidebar-ring: 155 61% 50%;
   }
+  :root.light {
+    color-scheme: light;
+    --card: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --background: 145 25% 98%;
+    --foreground: 155 25% 12%;
+    --card-foreground: 155 25% 12%;
+    --popover-foreground: 155 25% 12%;
+    --secondary: 145 20% 94%;
+    --secondary-foreground: 155 18% 24%;
+    --muted: 145 20% 94%;
+    --muted-foreground: 151 10% 34%;
+    --primary-readable: 155 65% 28%;
+    --border: 150 16% 83%;
+    --input: 150 16% 83%;
+    --ring: 155 65% 28%;
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%), hsl(145, 25%, 96%));
+    --shadow-glow: 0 0 60px -12px hsl(155, 65%, 45%, 0.14);
+    --sidebar-background: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-accent: var(--secondary);
+    --sidebar-accent-foreground: var(--foreground);
+    --sidebar-border: var(--border);
+  }
 }
 
 @layer base {
@@ -71,6 +96,10 @@
 }
 
 @layer utilities {
+  .light .text-primary {
+    color: hsl(var(--primary-readable));
+  }
+
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background-image: var(--gradient-primary);

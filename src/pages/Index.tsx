@@ -49,10 +49,10 @@ const Index = () => {
       </AnalyticsSection>
       <TestimonialsSection />
       <RoiCalculator />
-      <FAQSection />
       <AnalyticsSection event="pricing_section_viewed">
         <PricingSection />
       </AnalyticsSection>
+      <FAQSection />
       <ArticleSection />
       <BusinessContactSection />
       <Footer />
