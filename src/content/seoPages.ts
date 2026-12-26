@@ -77,6 +77,7 @@ export interface SeoPage {
   steps: string[];
   examples: SeoExample[];
   comparison: SeoComparison;
+  comparisonFirst?: boolean;
   faqs: SeoFaq[];
   related: string[];
   sources?: Array<{ label: string; url: string; note: string }>;
@@ -283,12 +284,12 @@ export const seoPages: SeoPage[] = [
     title: "Downloads Folder Organizer for Windows 10 & 11",
     h1: "Downloads Folder Organizer for Windows",
     description:
-      "Preview where Cleanora will move loose downloads by file type or modified date. Compare File Explorer, Storage Sense and rule-based organizers on Windows.",
+      "Preview where Cleanora will move loose downloads by file type or modified date. Compare Cleanora with File Juggler, DropIt and Storage Sense.",
     eyebrow: "Cleanora for Windows 10 and 11",
     updatedAt: "2026-12-26",
     directAnswer:
       `Cleanora files loose downloads in batches on Windows 10 and 11. Preview each proposed path, see why Cleanora chose it, and exclude files before you approve the moves. You can scan and preview without a license. Pay ${product.price.display} once to apply moves and undo eligible runs.`,
-    problemTitle: "Which files will move out of Downloads?",
+    problemTitle: "How do I leave project folders alone?",
     problem: [
       "Suppose Downloads contains three loose PDFs and a Projects folder. Turn off Include subfolders to see just the three PDFs in the plan. The switch starts on, so nested files could otherwise move out of Projects.",
       "File type groups all three PDFs together. Modified date separates them by the month they last changed in UTC. Smart uses built-in filename and extension rules. If two PDFs belong to different clients, review their names and leave any uncertain files in place. Cleanora plans locally without reading the text inside them.",
@@ -296,7 +297,7 @@ export const seoPages: SeoPage[] = [
     ],
     contextualLinks: [
       { before: "For detailed Windows instructions, ", anchor: "compare File Explorer sorting, Storage Sense deletion and Cleanora moves", href: "/blog/organize-downloads-folder-automatically/", after: "." },
-      { before: "Want new downloads routed as they arrive? ", anchor: "Compare Cleanora with DropIt folder rules", href: "/alternatives/dropit/", after: "." },
+      { before: "For rules that use searchable PDF text, ", anchor: "compare Cleanora with File Juggler", href: "/alternatives/file-juggler/", after: "." },
     ],
     steps: [
       "Finish active downloads, then select Downloads or a folder of test copies.",
@@ -307,59 +308,61 @@ export const seoPages: SeoPage[] = [
     ],
     examples: [
       {
-        title: "Smart mode for mixed downloads",
-        before: "report.pdf, photo-export.png, archive.zip, and setup.exe",
-        after: "Documents/PDF, Images, Archives, and Installers with original filenames preserved",
+        title: "A ZIP file that should stay with a project",
+        before: "The preview groups a project archive with unrelated ZIP files.",
+        after: "Exclude the archive and confirm the other moves. For future ZIP files with the same project prefix, consider a DropIt filter.",
       },
       {
-        title: "Modified-date archive",
-        before: "Files from several months mixed in one folder",
-        after: "Modified Date/Year/Year-Month destinations shown before moving",
-      },
-      {
-        title: "File type with Include subfolders off",
-        before: "Downloads/notes.txt alongside Downloads/Projects/client/report.pdf",
-        after: "Cleanora proposes Downloads/Cleanora Organized/File Type/TXT/notes.txt and skips the PDF inside Projects.",
+        title: "Two invoices with the same extension",
+        before: "April.pdf and May.pdf belong to different clients. Only the text inside each invoice identifies the client.",
+        after: "File type groups them together. Exclude both and file them by hand, or use a rule that matches searchable text.",
       },
     ],
+    comparisonFirst: true,
     comparison: {
-      title: "Cleanora vs File Explorer, Storage Sense and rule-based organizers",
-      summary:
-        "Start with what you want to happen to a file you download today.",
-      headers: { option: "Tool", bestFor: "Choose it when", tradeoff: "What happens to the file" },
+      title: "Cleanora vs File Juggler, DropIt and Windows Storage Sense",
+      summary: "For a PDF you want to keep, decide whether to file it once or set a rule for future downloads. Storage Sense handles a different task: reclaiming space.",
+      headers: { option: "Tool", bestFor: "Choose it when", tradeoff: "What happens next" },
       rows: [
         {
-          option: "File Explorer",
-          bestFor: "You need to find the newest PDF or file a few items by hand.",
-          tradeoff: "Sorting changes the view. Use Cut and Paste to move a file to a folder you choose.",
+          option: "Cleanora",
+          bestFor: "Review a backlog from several browsers in one batch.",
+          tradeoff: "Exclude exceptions and confirm the paths under Cleanora Organized. Run a new preview for later downloads.",
+        },
+        {
+          option: "File Juggler",
+          bestFor: "Route invoices by a supplier name inside a searchable PDF.",
+          tradeoff: "Preview rule matches, then let the rule act on new or changed files. A scan needs searchable text for this condition.",
+        },
+        {
+          option: "DropIt",
+          bestFor: "Send ZIP files to a folder you specify.",
+          tradeoff: "Set a filter and a Move action in a profile. Inspect a batch or enable folder monitoring.",
         },
         {
           option: "Windows Storage Sense",
-          bestFor: "You want to reclaim space and can discard older downloads.",
-          tradeoff: "Downloads cleanup is off by default. If enabled, it can delete eligible files. Moving files on the same drive frees no space.",
+          bestFor: "Free space by deleting older downloads.",
+          tradeoff: "Downloads cleanup is off by default. Enabling it can delete eligible files instead of filing them.",
         },
         {
-          option: "Cleanora",
-          bestFor: "You want to review a backlog of files from several browsers and apps together.",
-          tradeoff: "You approve a batch of moves into Cleanora Organized. New files wait until you run another preview.",
+          option: "File Explorer",
+          bestFor: "Find the newest PDF or file a few items by hand.",
+          tradeoff: "Sorting changes the view. Use Cut and Paste to move the file.",
         },
         {
           option: "Downloads Butler for Chrome",
-          bestFor: "Routing Chrome downloads as they arrive; Rescue also previews older-file cleanup",
-          tradeoff: "Its published Rescue workflow excludes subfolders by default. Choose this approach when browser download routing is the main task.",
-        },
-        {
-          option: "Rule-based organizers such as DropIt",
-          bestFor: "You want every new ZIP to follow a reusable routing rule.",
-          tradeoff: "Set up and test the filter and destination. DropIt supports review before processing and optional folder monitoring.",
+          bestFor: "Route downloads as Chrome saves them.",
+          tradeoff: "Its Rescue preview for older downloads excludes subfolders by default.",
         },
       ],
     },
     sources: [
+      { label: "File Juggler: conditions", url: "https://www.filejuggler.com/documentation/conditions/", note: "Matching text in documents." },
+      { label: "File Juggler: creating rules", url: "https://www.filejuggler.com/documentation/creating-rules/", note: "Previewing matches in monitored folders." },
+      { label: "DropIt guide", url: "https://www.dropitproject.com/assets/guides/GuideEN.pdf", note: "Profiles, actions and optional folder monitoring." },
       { label: "Microsoft: File Explorer", url: "https://support.microsoft.com/en-us/accessibility/windows/use-a-screen-reader-to-explore-and-navigate-file-explorer-in-windows", note: "Sorting, selecting and moving files in Windows." },
       { label: "Microsoft: Storage Sense", url: "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense", note: "How to configure deletion in Downloads." },
       { label: "Downloads Butler: Rescue and download routing", url: "https://downloadsbutler.com/", note: "Official product page describes Chrome download routing, previewed Rescue cleanup, and subfolders excluded by default. Reviewed November 5, 2026." },
-      { label: "DropIt: features and folder monitoring", url: "https://www.dropitproject.com/", note: "Official site describes configurable filters, file actions, profiles, and monitored-folder processing. Reviewed November 5, 2026." },
     ],
     faqs: [
       {
@@ -404,13 +407,12 @@ export const seoPages: SeoPage[] = [
       },
     ],
     evidence: {
-      title: "Real interface captures and 58 passing backend tests",
+      title: "Where will notes.txt go?",
       summary:
-        "The captures below show Cleanora's metadata-only planning screen and the resulting Windows folder structure. On September 6, 2026, the backend regression suite passed all 58 scanner, classifier, planner, execution, audit, undo, licensing, and configuration tests.",
+        "With Include subfolders off, put a copy of notes.txt at the top of Downloads and select File type. The proposed path is Downloads/Cleanora Organized/File Type/TXT/notes.txt if the name is available. Exclude the text file to leave it in Downloads, or confirm the move and check the recorded path in history.",
       facts: [
-        { label: "Backend regression suite", value: "58 of 58 tests passed" },
-        { label: "Test-suite runtime", value: "3.503 seconds" },
-        { label: "Planner inputs", value: "Filename, extension, date, and metadata" },
+        { label: "Backend regression suite", value: "58 of 58 passed on September 6, 2026" },
+        { label: "Smart mode example", value: "In a classification check, report.pdf matched Documents/PDF by extension" },
         { label: "Test computer", value: "Windows 11 Pro, Core i5-8350U, 8 GB RAM" },
       ],
       media: [
@@ -418,17 +420,17 @@ export const seoPages: SeoPage[] = [
           kind: "image",
           src: "/evidence/cleanora-plan.png",
           alt: "Cleanora Downloads folder organizer showing Smart, File type, and Modified date modes",
-          caption: "Cleanora's first step: select a Windows folder and choose an explainable organization mode before generating a plan.",
+          caption: "Select File type to group PDFs by extension. Smart also considers the filename. Neither mode reads the words inside a PDF.",
         },
         {
           kind: "image",
           src: "/evidence/cleanora-output.png",
           alt: "Windows File Explorer showing folders created by a Cleanora organization run",
-          caption: "A local demonstration output in File Explorer with Archives, Code, Documents, Images, Installers, and Other categories.",
+          caption: "A separate demonstration shows the category folders in File Explorer. The notes.txt path above illustrates a different mode.",
         },
       ],
       note:
-        "The 3.503-second figure is the automated test-suite runtime, not a promise about how long a real Downloads folder will take. Folder speed varies with file count, disk performance, and security software.",
+        "The Windows tests covered planning, conflicts, moves and undo. They do not measure how often a filename identifies the right client. Leave ambiguous files in place for manual filing.",
     },
     related: [
       "blog/downloads-folder-organizer-test",

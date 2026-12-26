@@ -551,6 +551,25 @@ function renderEvidence(page: SeoPage): string {
   </section>`;
 }
 
+function renderComparison(page: SeoPage) {
+  return `    <section>
+      <h2>${escapeHtml(page.comparison.title)}</h2>
+      <p>${escapeHtml(page.comparison.summary)}</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>${escapeHtml(page.comparison.headers?.option ?? "Option")}</th><th>${escapeHtml(page.comparison.headers?.bestFor ?? "Best for")}</th><th>${escapeHtml(page.comparison.headers?.tradeoff ?? "Tradeoff")}</th></tr></thead>
+          <tbody>
+            ${page.comparison.rows
+              .map(
+                (row) => `<tr><th scope="row">${escapeHtml(row.option)}</th><td>${escapeHtml(row.bestFor)}</td><td>${escapeHtml(row.tradeoff)}</td></tr>`,
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+}
+
 function renderMainPage(page: SeoPage): string {
   const canonical = canonicalUrl(page);
   const robots = page.indexable === false
@@ -629,7 +648,7 @@ ${analyticsHead()}
       <p>${escapeHtml(page.directAnswer)}</p>
       <div class="updated">Reviewed and updated ${escapeHtml(page.updatedAt)}</div>
     </section>
-${renderEvidence(page)}
+${page.comparisonFirst ? renderComparison(page) + "\n" : ""}${renderEvidence(page)}
     <section>
       <h2>${escapeHtml(page.problemTitle)}</h2>
       ${page.problem.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}${page.contextualLinks?.map((link) => `<p>${escapeHtml(link.before)}<a href="${escapeHtml(link.href)}">${escapeHtml(link.anchor)}</a>${escapeHtml(link.after)}</p>`).join("") ?? ""}
@@ -654,22 +673,7 @@ ${renderEvidence(page)}
           .join("")}
       </div>
     </section>
-    <section>
-      <h2>${escapeHtml(page.comparison.title)}</h2>
-      <p>${escapeHtml(page.comparison.summary)}</p>
-      <div style="overflow-x:auto">
-        <table>
-          <thead><tr><th>${escapeHtml(page.comparison.headers?.option ?? "Option")}</th><th>${escapeHtml(page.comparison.headers?.bestFor ?? "Best for")}</th><th>${escapeHtml(page.comparison.headers?.tradeoff ?? "Tradeoff")}</th></tr></thead>
-          <tbody>
-            ${page.comparison.rows
-              .map(
-                (row) => `<tr><th scope="row">${escapeHtml(row.option)}</th><td>${escapeHtml(row.bestFor)}</td><td>${escapeHtml(row.tradeoff)}</td></tr>`,
-              )
-              .join("")}
-          </tbody>
-        </table>
-      </div>
-    </section>${page.sources ? `
+${!page.comparisonFirst ? renderComparison(page) : ""}${page.sources ? `
     <section aria-labelledby="comparison-sources">
       <h2 id="comparison-sources">Sources</h2>
       <p>Verified ${escapeHtml(page.updatedAt)} against official publisher documents and Cleanora application source. This comparison is published by Cleanora.</p>
