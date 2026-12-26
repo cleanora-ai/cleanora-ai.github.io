@@ -296,6 +296,7 @@ export const seoPages: SeoPage[] = [
       "Cleanora reserves destinations to avoid overwriting files and rejects changed or expired plans. Keep a separate backup before bulk moves. Download, activation and periodic license checks require internet access. Computora AI publishes Cleanora and this guide.",
     ],
     contextualLinks: [
+      { before: "If the month looks wrong, ", anchor: "compare modified dates with download dates", href: "/blog/sort-files-into-year-month-folders/", after: " before moving files." },
       { before: "For detailed Windows instructions, ", anchor: "compare File Explorer sorting, Storage Sense deletion and Cleanora moves", href: "/blog/organize-downloads-folder-automatically/", after: "." },
       { before: "For rules that use searchable PDF text, ", anchor: "compare Cleanora with File Juggler", href: "/alternatives/file-juggler/", after: "." },
     ],
@@ -2616,6 +2617,87 @@ export const seoPages: SeoPage[] = [
       "url": "https://www.dropitproject.com/dokuwiki/doku.php?id=howto:organize_lots_of_files",
       "note": "A rule-based approach for filing by extension; test on copies."
     }
+  ]
+},
+{
+  "route": "blog/sort-files-into-year-month-folders",
+  "kind": "guide",
+  "topic": "downloads",
+  "title": "Sort Files into Year and Month Folders on Windows",
+  "h1": "Why did a file I downloaded today land in last month's folder?",
+  "description": "Build real year and month folders from Windows file modification times. Check UTC month boundaries and spot files that need a different filing date.",
+  "eyebrow": "Windows file dates",
+  "updatedAt": "2026-12-26",
+  "directAnswer": "Choose Modified date in Cleanora to move files into year and month folders using their last modification time in UTC. A PDF saved today can still carry an older timestamp. If you need the month it arrived, first check whether that date is available.",
+  "problemTitle": "Which date should decide the folder?",
+  "problem": [
+    "Imagine downloading three signed agreements on Monday. One was last edited in March, one in April and one on Monday. A monthly archive of revisions should split them by modification time. A record of Monday's deliveries should keep them together. Decide which question you need to answer before approving a batch.",
+    "In File Explorer, open Properties for one file and compare the modified time with the date you expected. Explorer can display a local time just after midnight while the same instant is still in the previous UTC month. A one-month difference near midnight and a difference of several years usually call for different checks."
+  ],
+  "steps": [
+    "Put copies of a few files into a temporary folder. Include a recent download with an older modified date and an item edited close to midnight on the first of a month.",
+    "Select that folder in Cleanora. Turn off Include subfolders if existing project directories should stay together. Choose Modified date and preview the moves.",
+    "Find the proposed Modified Date folder under Cleanora Organized. Read both the year and the YYYY-MM folder. Compare the proposal with the examples below before accepting it.",
+    "Exclude anything that needs the invoice month, capture date or arrival date. If most files need those dates, stop here and use a source that records them.",
+    "Review name conflicts and approve only the intended files. Open one destination in Explorer and check the contents before processing the rest of the archive."
+  ],
+  "examples": [
+    {
+      "title": "A January edit that belongs to December in UTC",
+      "before": "notes.docx was modified at 00:15 on January 1, 2026 in a UTC+01:00 time zone. Subtract one hour to get 23:15 on December 31, 2025 in UTC.",
+      "after": "The expected folder is Cleanora Organized/Modified Date/2025/2025-12. If your annual archive must follow local midnight, set this file aside for manual filing."
+    },
+    {
+      "title": "Two receipts for one trip",
+      "before": "A hotel PDF and train ticket cover an April trip. The hotel revised its PDF in May. The train ticket still has an April modification time.",
+      "after": "The preview can split the pair between April and May. If the expense report needs both, exclude the pair and file them together under the trip."
+    }
+  ],
+  "comparison": {
+    "title": "Which monthly archive are you building?",
+    "summary": "Pick the timestamp that answers your question. Moving a file to a folder cannot recover a missing date.",
+    "headers": {
+      "option": "Archive",
+      "bestFor": "Use this evidence",
+      "tradeoff": "How to file it"
+    },
+    "rows": [
+      {
+        "option": "Last revised",
+        "bestFor": "The filesystem modification timestamp.",
+        "tradeoff": "Use Cleanora's Modified date preview for UTC months."
+      },
+      {
+        "option": "Received or downloaded",
+        "bestFor": "A delivery record or download history you still have.",
+        "tradeoff": "Match the file to its record and move it manually. Cleanora does not read browser history."
+      },
+      {
+        "option": "Billing period",
+        "bestFor": "The dates shown on the statement.",
+        "tradeoff": "Check the document yourself. A filename or modification date can refer to a later reissue."
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "question": "Will changing the sort order in Explorer create these folders?",
+      "answer": "No. Sorting changes the view. If all you need is the newest revision, sort by Date modified and leave the files in place."
+    },
+    {
+      "question": "Can I use a photo's capture month?",
+      "answer": "Modified date uses the file timestamp. Editing an older photo can put it in a recent month. Use a capture-date workflow for a camera archive."
+    },
+    {
+      "question": "What if the destination already contains a file with the same name?",
+      "answer": "Inspect any numbered suffix in the preview. Open both copies before deciding which to keep. A filename collision alone tells you nothing about whether their contents match."
+    }
+  ],
+  "related": [
+    "clean-downloads-folder",
+    "preview-file-moves-windows",
+    "blog/organize-downloads-folder-automatically",
+    "blog/downloads-folder-organizer-test"
   ]
 },
 ].map((page) => {
