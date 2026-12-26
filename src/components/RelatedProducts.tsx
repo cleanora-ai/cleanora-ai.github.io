@@ -22,13 +22,14 @@ const RelatedProducts = () => (
               href={item.url}
               className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-foreground underline decoration-primary/60 underline-offset-4 hover:decoration-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
-              Learn more<span className="sr-only"> about {item.name}</span>
+              Learn more about {item.name}
               <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </article>
       ))}
     </div>
+    <p className="mt-4 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"><a href="https://computoraai.com/software-product-family/">Compare all Computora AI desktop apps</a></p>
   </section>
 );
 
