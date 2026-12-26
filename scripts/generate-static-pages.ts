@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { homepageFaqs } from "../src/content/homepageFaqs";
 import { syncHomepageFaqs } from "./sync-homepage-faqs";
-import { homepageSchema } from "../src/lib/seo";
+import { homepageSchema, socialImage } from "../src/lib/seo";
 
 import { categories } from "../src/content/categories";
 import { docs } from "../src/content/docs";
@@ -18,8 +18,6 @@ import { getPricingNavigation } from "../src/lib/pricingNavigation";
 
 const SITE_URL = site.url;
 const OUTPUT_DIR = path.resolve("public");
-const SOCIAL_IMAGE_PATH = "/social-preview.png";
-const SOCIAL_IMAGE_URL = `${SITE_URL}${SOCIAL_IMAGE_PATH}`;
 const UPDATED_AT = "2026-09-08";
 const HOMEPAGE_UPDATED_AT = "2026-12-04";
 
@@ -599,15 +597,15 @@ function renderMainPage(page: SeoPage): string {
   <meta property="og:title" content="${escapeHtml(page.title)}">
   <meta property="og:description" content="${escapeHtml(page.description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:site_name" content="Cleanora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
-  <meta property="og:image:alt" content="${escapeHtml(page.title)} — Cleanora AI">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
+  <meta property="og:image:alt" content="${escapeHtml(page.title)} — ${escapeHtml(site.name)}">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(page.title)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:description" content="${escapeHtml(page.description)}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -792,14 +790,14 @@ function renderSupportPage(page: SupportPage): string {
   <meta property="og:title" content="${escapeHtml(page.title)}">
   <meta property="og:description" content="${escapeHtml(metaDescription)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:site_name" content="Cleanora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta property="og:image:alt" content="Cleanora previewing a local file-organization plan">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(page.title)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:description" content="${escapeHtml(metaDescription)}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -861,14 +859,14 @@ function renderCategoryPage(slug: string): string {
   <meta property="og:title" content="${escapeHtml(category.title)}">
   <meta property="og:description" content="${escapeHtml(metaDescription)}">
   <meta property="og:url" content="${absoluteUrl(route)}">
-  <meta property="og:site_name" content="Cleanora AI">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:site_name" content="${escapeHtml(site.name)}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta property="og:image:alt" content="Cleanora previewing a local file-organization plan">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="${socialImage.width}">
+  <meta property="og:image:height" content="${socialImage.height}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(category.title)}">
-  <meta name="twitter:image" content="${SOCIAL_IMAGE_URL}">
+  <meta name="twitter:image" content="${socialImage.url}">
   <meta name="twitter:description" content="${escapeHtml(metaDescription)}">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
@@ -938,7 +936,7 @@ function renderFreeToolsPage(): string {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${SOCIAL_IMAGE_URL}">
+  <meta property="og:image" content="${socialImage.url}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${schema}</script>
 ${analyticsHead()}
