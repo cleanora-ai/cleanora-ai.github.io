@@ -2,12 +2,12 @@ const articles = [
   {
     title: "Downloads folder organizer",
     href: "/clean-downloads-folder/",
-    description: "A focused workflow for sorting a busy Downloads folder with explainable, reviewable destinations.",
+    description: "See a sample move plan, compare Windows tools and check the one-time price.",
   },
   {
-    title: "Maintain Downloads automatically",
+    title: "Sort, move or delete downloads?",
     href: "/blog/organize-downloads-folder-automatically/",
-    description: "A repeatable routine for documents, installers, archives, screenshots, and temporary files.",
+    description: "Choose between File Explorer, Storage Sense, a reviewed cleanup and automatic rules.",
   },
   {
     title: "Preview file moves",

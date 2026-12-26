@@ -244,7 +244,7 @@ const SeoContentPage = () => {
                 }
                 className="inline-flex min-h-12 items-center justify-center rounded-lg bg-gradient-primary px-6 py-3 font-semibold text-primary-foreground"
               >
-                Download for Windows
+                {route === "clean-downloads-folder" ? "See Windows purchase options" : "Download for Windows"}
               </a>
             </div>
           </section>
