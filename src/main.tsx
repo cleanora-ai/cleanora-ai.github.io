@@ -19,7 +19,7 @@ const initialPage = { pathname: window.location.pathname, html: root.innerHTML }
 
 createRoot(root).render(
   <HelmetProvider>
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="cleanora-theme">
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem storageKey="cleanora-theme">
       <App initialPage={initialPage} />
     </ThemeProvider>
   </HelmetProvider>
