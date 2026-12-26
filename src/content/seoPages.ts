@@ -1897,6 +1897,9 @@ export const seoPages: SeoPage[] = [
       "A local organizer keeps filenames and folder decisions on the device during planning. That is useful for private downloads, receipts, work files, and other local collections that you may not want to upload.",
       "A cloud workflow can be attractive when you already depend on a remote service, but you should confirm exactly what gets uploaded, how long it is retained, and whether you can review the result before changes are applied.",
     ],
+    contextualLinks: [
+      { before: "See how the local plan works in ", anchor: "Cleanora's 58 Windows tests and interface captures", href: "/blog/downloads-folder-organizer-test/", after: " The demonstration shows ordinary folders in File Explorer. If you select a synced folder, check whether your sync service will propagate moves into Cleanora Organized." },
+    ],
     steps: [
       "Decide whether you want file analysis on-device or in a cloud service.",
       "Check whether the tool shows a preview before applying changes.",
@@ -1978,6 +1981,9 @@ export const seoPages: SeoPage[] = [
       "Published by Cleanora, not an independent review. Product details and official sources were checked on October 30, 2026. This is a source-and-documentation comparison, not a hands-on test of File Juggler or a speed or accuracy benchmark.",
       "Cleanora suits a Downloads or work-folder backlog when filenames, extensions, and modified dates provide enough context. Its Smart mode is deterministic metadata-based classification, not document-reading AI. It does not continuously watch folders, delete files, extract archives, or provide a custom renaming workflow; collision suffixes are shown in the plan.",
       "File Juggler suits repeatable workflows such as routing invoices by text inside a PDF, renaming them with extracted dates, or handling new downloads as they arrive. You configure the monitored folders, conditions, and actions. Its matching-file list helps you inspect a rule; do not confuse automatic processing with approval of each batch.",
+    ],
+    contextualLinks: [
+      { before: "Compare the two inputs in ", anchor: "Cleanora's 58 Windows tests and interface captures", href: "/blog/downloads-folder-organizer-test/", after: " The classifier used the .pdf extension to suggest Documents/PDF for report.pdf. If an account number inside the document decides the client folder, exclude that PDF and check the contents yourself." },
     ],
     steps: [
       "Choose a small backed-up folder and decide whether cleanup is occasional or must keep running for new files.",
@@ -2099,6 +2105,9 @@ export const seoPages: SeoPage[] = [
     problem: [
       "Power Automate connects applications, services, desktop actions, and organizational workflows. File operations can be part of a larger process such as approvals, notifications, data entry, or document routing.",
       "Cleanora focuses on files in one selected folder. It is intended for people who need a clear local structure without building a multi-step business flow.",
+    ],
+    contextualLinks: [
+      { before: "For the filing step, see ", anchor: "Cleanora's 58 Windows tests and interface captures", href: "/blog/downloads-folder-organizer-test/", after: " With Downloads selected, File type can propose Downloads/Cleanora Organized/File Type/PDF/report.pdf. Review the path for conflicts before moving. Sending an approval request would be a separate task." },
     ],
     steps: [
       "Define whether the desired outcome ends with organized local files.",
@@ -2239,6 +2248,7 @@ export const seoPages: SeoPage[] = [
     "blog/digital-file-minimalism"
   ],
   "contextualLinks": [
+    { before: "Try the screenshot example from ", anchor: "Cleanora's 58 Windows tests and interface captures", href: "/blog/downloads-folder-organizer-test/", after: " The filename Screenshot_2026-08-20.png led to Images/Screenshots. If it belongs with a specific client, exclude it from the plan and file it manually." },
     {
       "before": "Before buying an organizer for extension or date groups, compare ",
       "anchor": "free Windows sorting and reviewed Downloads moves",
@@ -2370,6 +2380,29 @@ export const seoPages: SeoPage[] = [
     "Compare local processing, preview, exclusion, conflict, audit, and undo behavior.",
     "Test the shortlisted option on a copied representative folder before using important files."
   ],
+  evidence: {
+    "title": "How Cleanora files a PDF in Downloads",
+    "summary": "Choose Downloads, select File type and preview the plan. For report.pdf, a typical destination is Downloads/Cleanora Organized/File Type/PDF/report.pdf. Check the exact path for a numbered suffix if a name is taken. Exclude any file that belongs in a client folder before applying the plan.",
+    "facts": [
+      {
+        "label": "File type input",
+        "value": "Extension, without reading document text"
+      },
+      {
+        "label": "Windows regression tests",
+        "value": "58 of 58 passed on September 6, 2026"
+      }
+    ],
+    "media": [
+      {
+        "kind": "image",
+        "src": "/evidence/cleanora-output.png",
+        "alt": "Cleanora output in Windows File Explorer with Archives, Code, Documents, Images, Installers and Other folders",
+        "caption": "The demonstration shows category folders in File Explorer. The PDF path above illustrates File type mode."
+      }
+    ],
+    "note": "The tests covered planning, conflicts, moves and undo. They cannot tell which client a PDF belongs to from text inside it. Undo requires a valid license and free original paths."
+  },
   "examples": [
     {
       "title": "Mixed Downloads cleanup",
@@ -2424,6 +2457,7 @@ export const seoPages: SeoPage[] = [
     "alternatives/manual-organization"
   ],
   "contextualLinks": [
+    { before: "See ", anchor: "Cleanora's 58 Windows tests and interface captures", href: "/blog/downloads-folder-organizer-test/", after: " for the inputs, results and limits of this check." },
     {
       "before": "If your Downloads policy should run repeatedly, compare ",
       "anchor": "Cleanora with free DropIt rules and monitoring",
@@ -2458,6 +2492,7 @@ export const seoPages: SeoPage[] = [
     "Publisher disclosure: Computora AI publishes Cleanora. This guide is not an independent review. Official sources and application behavior were checked November 6, 2026; no comparative speed or accuracy test was performed."
   ],
   "contextualLinks": [
+    { before: "Compare extension routing with the filename example in ", anchor: "Cleanora's 58 Windows tests and interface captures", href: "/blog/downloads-folder-organizer-test/", after: " Cleanora classified Screenshot_2026-08-20.png under Images/Screenshots. In File type mode, expect a PNG folder instead. Check the rule and destination in Preview organization before applying moves." },
     {
       "before": "To try the built-in modes, ",
       "anchor": "check the Downloads organizer preview and price",

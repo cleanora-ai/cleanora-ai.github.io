@@ -111,10 +111,20 @@
       <p>Choose Cleanora when you want a focused Windows utility that classifies files from local metadata, shows exact destinations and conflicts, and applies only approved moves. Choose File Juggler or another rule-based tool when you need detailed recurring conditions. Choose Power Automate when file handling is one step in a broader Microsoft business workflow. Manual organization remains sensible for a small collection of ambiguous or high-consequence records.</p>
       <div class="updated">Reviewed and updated 2026-09-08</div>
     </section>
-
+<section aria-labelledby="evidence-title">
+    <h2 id="evidence-title">How Cleanora files a PDF in Downloads</h2>
+    <p>Choose Downloads, select File type and preview the plan. For report.pdf, a typical destination is Downloads/Cleanora Organized/File Type/PDF/report.pdf. Check the exact path for a numbered suffix if a name is taken. Exclude any file that belongs in a client folder before applying the plan.</p>
+    <dl class="evidence-facts">
+      <div class="evidence-fact"><dt>File type input</dt><dd>Extension, without reading document text</dd></div><div class="evidence-fact"><dt>Windows regression tests</dt><dd>58 of 58 passed on September 6, 2026</dd></div>
+    </dl>
+    <div class="evidence-media">
+      <figure><img src="/evidence/cleanora-output.png" alt="Cleanora output in Windows File Explorer with Archives, Code, Documents, Images, Installers and Other folders" loading="lazy"><figcaption>The demonstration shows category folders in File Explorer. The PDF path above illustrates File type mode.</figcaption></figure>
+    </div>
+    <p class="evidence-note">The tests covered planning, conflicts, moves and undo. They cannot tell which client a PDF belongs to from text inside it. Undo requires a valid license and free original paths.</p>
+  </section>
     <section>
       <h2>The best alternative depends on the decision you are automating</h2>
-      <p>File organizers differ in what they inspect and how much configuration they require. Some classify from filename, extension, and date; others execute rules you write; broader automation platforms connect files with email, cloud storage, spreadsheets, and approvals.</p><p>Privacy and recovery controls matter as much as automation. Before choosing a tool, confirm whether content leaves the computer, whether every destination can be reviewed, how name collisions are handled, and whether an audit or undo path exists.</p><p>If your Downloads policy should run repeatedly, compare <a href="/alternatives/dropit/">Cleanora with free DropIt rules and monitoring</a>.</p><p>If you only need type or date order, first distinguish <a href="/blog/organize-downloads-folder-automatically/">Windows view sorting from physical Downloads moves</a>.</p>
+      <p>File organizers differ in what they inspect and how much configuration they require. Some classify from filename, extension, and date; others execute rules you write; broader automation platforms connect files with email, cloud storage, spreadsheets, and approvals.</p><p>Privacy and recovery controls matter as much as automation. Before choosing a tool, confirm whether content leaves the computer, whether every destination can be reviewed, how name collisions are handled, and whether an audit or undo path exists.</p><p>See <a href="/blog/downloads-folder-organizer-test/">Cleanora&#39;s 58 Windows tests and interface captures</a> for the inputs, results and limits of this check.</p><p>If your Downloads policy should run repeatedly, compare <a href="/alternatives/dropit/">Cleanora with free DropIt rules and monitoring</a>.</p><p>If you only need type or date order, first distinguish <a href="/blog/organize-downloads-folder-automatically/">Windows view sorting from physical Downloads moves</a>.</p>
     </section>
     <section>
       <h2>Step-by-step workflow</h2>
