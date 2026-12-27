@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Free Downloads Organizer | Cleanora AI</title>
+  <meta name="description" content="See Downloads by file category, size and modified date. Customize destination folders and export a sorting plan locally in your browser.">
+  <link rel="canonical" href="https://cleanoraai.com/free-downloads-organizer/">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/free-downloads-organizer/style.css">
+  <meta property="og:title" content="Free Downloads Organizer | Cleanora AI">
+  <meta property="og:description" content="See Downloads by file category, size and modified date. Customize destination folders and export a sorting plan locally in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cleanoraai.com/free-downloads-organizer/">
+  <meta property="og:image" content="https://cleanoraai.com/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Downloads Organizer",
+  "url": "https://cleanoraai.com/free-downloads-organizer/",
+  "description": "See Downloads by file category, size and modified date. Customize destination folders and export a sorting plan locally in your browser.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Cleanora AI",
+    "url": "https://cleanoraai.com/"
+  }
+}
+  </script>
+  <script type="module" src="/free-downloads-organizer/planner.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="/"><img src="/icon-192.png" width="32" height="32" alt="">Cleanora AI</a>
+      <a href="/tools/">All tools</a>
+      <a class="primary" href="/#download">Buy Cleanora</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <span class="tag">Free browser tool</span>
+      <h1>Free Downloads <span>organizer</span></h1>
+      <p>Find out what takes up space in Downloads and decide where each file belongs.</p>
+    </div>
+    <section id="drop" aria-label="Choose files">
+      <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M12 17v-7m-3 3 3-3 3 3"/>
+      </svg>
+      <h2>Drop your Downloads folder here</h2>
+      <div class="actions">
+        <input type="file" id="files" multiple hidden>
+        <input type="file" id="folder" webkitdirectory multiple hidden>
+        <button class="primary" id="choose">Choose files</button>
+        <button id="directory">Select Downloads folder</button>
+        <button class="link" id="sample">Try sample downloads</button>
+      </div>
+      <small>Only file metadata is used in this tab. No uploads or file changes. Each selection replaces the last.</small>
+      <noscript>Enable JavaScript to preview a folder plan.</noscript>
+    </section>
+    <p role="status" id="status"></p>
+    <section class="panel" aria-labelledby="preview">
+      <div class="bar">
+        <div>
+          <span id="source" class="tag">Sample files</span>
+          <h2 id="preview">Folder preview</h2>
+        </div>
+        <div class="actions">
+          <button id="clear">Clear</button>
+          <button id="export" class="primary">Export JSON plan ↓</button>
+        </div>
+      </div>
+      <div class="analysis">
+        <label>Breakdown by
+          <select id="breakdown"><option value="type">Category</option><option value="size">File size</option><option value="month">Year / month</option><option value="year">Year</option><option value="extension">Extension</option></select>
+        </label>
+        <ul id="totals"></ul>
+      </div>
+      <div class="rules">
+        <label>Group by
+          <select id="group"><option value="type">Category</option><option value="size">File size</option><option value="month">Year / month</option><option value="year">Year</option><option value="extension">Extension</option></select>
+        </label>
+        <label>Subfolders
+          <select id="sub"><option value="none">None</option><option value="type">Category</option><option value="size">File size</option><option value="month" selected>Year / month</option><option value="year">Year</option><option value="extension">Extension</option></select>
+        </label>
+        <label>Filename contains<input id="keyword" value="invoice" maxlength="60" autocomplete="off"></label>
+        <label>Send matches to<input id="target" value="Invoices" maxlength="60" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <small>Filename matches override the main category. Clear the keyword to use grouping alone. Dates use last modification.</small>
+      <p id="summary" aria-live="polite"></p>
+      <div class="columns">
+        <div><h3>Before</h3><ul id="before"></ul></div>
+        <div><h3>After</h3><div id="after"></div></div>
+      </div>
+      <small>Expand folders to inspect the plan. Export saves a JSON list of original and proposed paths. Review duplicate destinations before moving files manually.</small>
+    </section>
+    <section class="upgrade">
+      <div>
+        <span class="tag">Paid Windows app</span>
+        <h2>Ready to move files?</h2>
+        <p>Cleanora AI uses names, file types and dates to suggest folders on Windows. Review destinations and approve moves directly in the desktop app.</p>
+      </div>
+      <a class="primary" href="/#download">Buy Cleanora for Windows →</a>
+    </section>
+    <section class="guide">
+      <h2>How does this free organizer work?</h2>
+      <p>Choose Downloads in your browser’s folder picker or select individual files. Compare file counts and total bytes by extension, category, size range or month. Try grouping by category with monthly subfolders, then route files containing “invoice” to Invoices.</p>
+      <h3>What can I learn from the breakdown?</h3>
+      <p>The largest groups appear first. A single installer may use more storage than dozens of documents. Change the breakdown independently of your sorting rules. Suggested folders reflect extensions and names. Review the Other group for unfamiliar files.</p>
+      <h3>What happens when I export?</h3>
+      <p>The browser saves a JSON plan with original and suggested paths. The free tool applies rules locally, reads no file contents and never moves, renames or deletes originals. Keep the export private because it contains filenames. Resolve duplicate paths before moving files manually. The desktop app creates its own suggestions.</p>
+      <p><a href="/tools/">Downloads cleanup checklist</a> · <a href="/preview-file-moves-windows/">Previewing moves on Windows</a> · <a href="/docs/privacy/">Privacy</a></p>
+    </section>
+  </main>
+</body>
+</html>

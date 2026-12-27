@@ -24,7 +24,7 @@ const Navbar = () => {
           <a href="/#features" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Features</a>
           <a href="/#how-it-works" className="text-sm text-muted-foreground transition-colors hover:text-foreground">How It Works</a>
           <a href="/alternatives/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Comparisons</a>
-          <a href="/tools/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Free Tool</a>
+          <a href="/free-downloads-organizer/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Free Tool</a>
           <a href="/#download" className="text-sm text-muted-foreground transition-colors hover:text-foreground">Download</a>
           <a href="/#faq" className="text-sm text-muted-foreground transition-colors hover:text-foreground">FAQ</a>
         </div>
@@ -38,7 +38,7 @@ const Navbar = () => {
           <option value="light">Light</option>
           <option value="dark">Dark</option>
         </select>
-        <a href="/tools/" aria-label="Free tool" title="Free tool" className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 text-sm font-semibold text-foreground sm:w-auto xl:hidden"><Wrench className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Free Tool</span></a>
+        <a href="/free-downloads-organizer/" aria-label="Free tool" title="Free tool" className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 text-sm font-semibold text-foreground sm:w-auto xl:hidden"><Wrench className="h-4 w-4" aria-hidden="true" /><span className="hidden sm:inline">Free Tool</span></a>
         <a href="/#download" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground sm:hidden" aria-label="Open download section">
           <Menu className="h-5 w-5" />
         </a>

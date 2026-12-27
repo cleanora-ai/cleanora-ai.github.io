@@ -19,6 +19,8 @@
 
 ## Core pages
 
+- [Free Downloads Organizer](https://cleanoraai.com/free-downloads-organizer/): See Downloads by file category, size and modified date. Customize destination folders and export a sorting plan locally in your browser. The free browser planner exports JSON only. The paid Cleanora app can move approved files on Windows.
+
 - [Downloads Folder Organizer for Windows](https://cleanoraai.com/clean-downloads-folder/): Preview where Cleanora will move loose downloads by file type or modified date. Compare File Explorer, Storage Sense and rule-based organizers on Windows.
 - [Preview File Moves Before Organizing Windows Folders](https://cleanoraai.com/preview-file-moves-windows/): Preview exact file destinations, conflicts, categories, and reasons on Windows before confirming a bulk organization plan with Cleanora.
 - [Cleanora vs Cloud AI File Organizers](https://cleanoraai.com/alternatives/cloud-organizers/): Compare local Windows file organization with cloud-based AI organizers by privacy, preview control, setup, and offline use.
